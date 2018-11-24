@@ -11,7 +11,6 @@ To do this, DAQ offers many functionalities:
 * Pushing IoT specifications to device developers using test-driven development methodologies.
 
 ## Tutorials
-TODO
 
 ### Pre-requisites and software dependencies
 
