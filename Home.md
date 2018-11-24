@@ -29,6 +29,7 @@ Hardware [OpenFlow compliant switches](https://docs.faucet.nz/en/latest/vendors/
 
 ### List of tutorials
 * [[Getting started]]
+* [[Set up the DAQ dashboard]]
 * [[Using DAQ with an OpenFlow switch]]
 * [[MUD files and ACLs]]
 * [[Device specifications and groups]]
