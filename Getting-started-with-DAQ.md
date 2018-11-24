@@ -38,8 +38,149 @@ This program is likely to take a long time to execute, so go get yourself a cup 
 
 # First run
 
-# Configuration with virtual ethernet interfaces
+For the first run, the command to execute is the following.
 
-# Configuration with single ethernet interface
+```
+sudo cmd/run -s
+```
+This command creates the ```local``` directory and copies the ```misc/system_base.conf``` file into it with the new name ```local/system.conf```.
 
-# Configuration with multiple ethernet interfaces
+It then activates Open vSwitch, configures Faucet with a single virtual ethernet port (```faux```) and executes the tests. The option ```-s``` stands for "single shot" and executes the tests only once.
+
+If all goes well, the console will show something similar (in this case we have installed daq in the ```/opt/daq``` directory.
+
+```
+No local/system.conf found, copying defaults from misc/system_base.conf...
+Loading config from local/system.conf
+run_mode is local
+Clearing previous reports...
+Loading config from local/system.conf
+Release version 0.9.0
+cleanup='echo cleanup'
+intf_names=faux
+run_mode=local
+site_description='Baseline Configuration'
+skip_autostart=
+startup_cmds=misc/startup_base.cmd
+ovsdb-server is running with pid 28200
+ovs-vswitchd is running with pid 20342
+Sourcing misc/startup_base.cmd...
+DAQ autostart cmd/faux
+Loading config from local/system.conf
+Launching faux ...
+Clensing old container daq-faux
+DAQ autoclean docker kill daq-faux
+Removing old interface faux
+Adding new interface to 9099...
+Done with faux device launch.
+Entering virtual python environment...
+Using python3 at /opt/daq/venv/bin/python3
+Executing: python3 -u daq/daq.py /opt/daq/local/system.conf -s
+processing arg: /opt/daq/local/system.conf
+Reading config from /opt/daq/local/system.conf
+Reading config from misc/system.conf
+processing arg: -s
+INFO:daq:configuration map: {'run_mode': 'local', 'startup_cmds': 'misc/startup_base.cmd', 'single_shot': True, 'site_description': 'Baseline Configuration', 'intf_names': 'faux'}
+INFO:daq:pid is 9184
+INFO:gcp:No gcp_cred credential specified in config
+INFO:runner:Reading test definition file misc/host_tests.conf
+INFO:runner:Configured with tests ['pass', 'fail', 'ping', 'bacnet', 'nmap', 'mudgee']
+INFO:network:Activating faucet topology...
+INFO:topology:No device_specs file specified, skipping...
+INFO:topology:Writing network config to inst/faucet.yaml
+INFO:topology:Starting faucet...
+INFO:network:Creating ovs sec with dpid/port 2/7
+INFO:network:Added switch link pri-eth1 <-> sec-eth7
+INFO:network:Attaching device interface faux on port 1.
+INFO:network:Attaching device interface sec-2 on port 2.
+INFO:network:Attaching device interface sec-3 on port 3.
+INFO:network:Attaching device interface sec-4 on port 4.
+INFO:network:Attaching device interface sec-5 on port 5.
+INFO:network:Attaching device interface sec-6 on port 6.
+INFO:network:Starting mininet...
+INFO:mininet:*** Configuring hosts
+INFO:mininet:*** Starting controller
+INFO:mininet:controller
+INFO:mininet:*** Starting 2 switches
+INFO:mininet:pri
+INFO:mininet:sec
+INFO:mininet:...
+INFO:runner:Waiting for system to settle...
+INFO:runner:Entering main event loop.
+INFO:runner:If this blocks for too long, check inst/faucet.log for errors
+INFO:runner:Port 1 dpid 2 is now active True
+INFO:runner:System port 7 on dpid 2 is active True
+INFO:runner:Port 1 dpid 2 learned 9a:02:57:1e:8f:00
+INFO:runner:Gateway for device group 9a02571e8f00 not found, initializing base 1...
+INFO:gateway:Initializing gateway 9a02571e8f00 as gw01/10
+INFO:gateway:Adding networking host gw01 on port 10 at 10.0.0.1
+INFO:gateway:Added dummy target dummy01 on port 11 at 10.0.0.2
+INFO:dhcp:DHCP monitor gw01 waiting for replies...
+INFO:runner:Test ping gw01->dummy01
+INFO:runner:Test ping gw01->dummy01
+INFO:runner:Test ping dummy01->gw01
+INFO:runner:Test ping dummy01->192.168.84.1
+INFO:runner:Test ping gw01->dummy01 from 192.168.84.1
+INFO:gateway:Attaching target 1 to gateway group 9a02571e8f00
+INFO:host:Creating report as inst/report_9a02571e8f00_2018-11-24T22:32:58.txt
+INFO:runner:Target port 1 registered 9a:02:57:1e:8f:00
+INFO:host:Target port 1 initializing...
+INFO:network:Creating mirror pair mirror-01 <-> mirror-01-ext at 1001
+INFO:host:Target port 1 startup pcap capture
+INFO:network:Directing traffic for 9a:02:57:1e:8f:00 on port 1: True
+INFO:topology:Cleared port acls for port 1
+INFO:host:Target port 1 activating as 9a:02:57:1e:8f:00
+INFO:runner:DHCP notify 9a:02:57:1e:8f:00 is 10.20.63.37 on gw01 (None)
+INFO:host:Target port 1 dhcp_result 10.20.63.37
+INFO:runner:Test ping gw01->10.20.63.37
+INFO:runner:Test ping gw01->10.20.63.37
+INFO:runner:Test ping gw01->10.20.63.37 from 192.168.84.1
+INFO:host:Target port 1 monitor scan complete
+INFO:host:Target port 1 done with base.
+INFO:host:Target port 1 background scan for 20 seconds...
+INFO:host:Target port 1 scan complete
+INFO:host:Target port 1 monitor scan complete
+INFO:docker:Target port 1 PASSED test pass
+INFO:docker:Target port 1 FAILED test fail with error 1: None
+INFO:docker:Target port 1 PASSED test ping
+INFO:docker:Target port 1 PASSED test bacnet
+INFO:runner:DHCP notify 9a:02:57:1e:8f:00 is 10.20.63.37 on gw01 (None)
+INFO:docker:Target port 1 PASSED test nmap
+INFO:docker:Target port 1 PASSED test mudgee
+INFO:host:Target port 1 no more tests remaining
+INFO:host:Finalizing report inst/report_9a02571e8f00_2018-11-24T22:32:58.txt
+INFO:gcp:Ignoring report upload: not configured
+INFO:runner:Target port 1 finalize: [] (target set not active)
+INFO:runner:Target port 1 cancel 9a:02:57:1e:8f:00 (#1/0).
+INFO:network:Directing traffic for 9a:02:57:1e:8f:00 on port 1: False
+INFO:topology:Cleared port acls for port 1
+INFO:host:Target port 1 terminate, trigger False
+INFO:network:Deleting mirror pair mirror-01 <-> mirror-01-ext
+INFO:gateway:Detach target 1 from gateway group 9a02571e8f00
+INFO:runner:Retiring target gateway 1, 9a:02:57:1e:8f:00, 9a02571e8f00, 1
+INFO:gateway:Terminating gateway 9a02571e8f00
+WARNING:runner:Suppressing future tests because test done in single shot.
+INFO:runner:Remaining target sets: []
+WARNING:runner:No active ports remaining: ending test run.
+INFO:mininet:*** Stopping 1 controllers
+INFO:mininet:controller
+INFO:mininet:*** Stopping 1 links
+INFO:mininet:.
+INFO:mininet:*** Stopping 2 switches
+INFO:mininet:pri
+INFO:mininet:sec
+INFO:mininet:*** Stopping 1 hosts
+INFO:mininet:gw01
+INFO:mininet:*** Done
+INFO:runner:Done with runner.
+INFO:daq:DAQ runner returned 0
+Cleanup docker kill daq-faux
+daq-faux
+Done with run, exit 0
+```
+
+After successfully exiting the test, DAQ will have created a report in the ```inst``` folder. In this case the report is named ```inst/report_9a02571e8f00_2018-11-24T22:32:58.txt```, showing the ethernet MAC address and report date in the name.
+
+# Configuration with single physical ethernet interface
+
+# Configuration with multiple physical ethernet interfaces
