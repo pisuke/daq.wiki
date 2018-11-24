@@ -19,7 +19,7 @@ To get started with DAQ and to do the tutorials you need to have a computer with
 DAQ has many software dependencies, but it simplifies the installation to the end user by providing scripts that automate the installation of its software dependencies for basic and development mode operation.
 
 The most important dependencies are the [Faucet SDN controller](https://faucet.nz/), [Mininet](http://mininet.org/) and [Open vSwitch](https://www.openvswitch.org/). 
-Because Open vSwitch is based on the Linux kernel, **DAQ can only run on Linux distributions*8.
+Because Open vSwitch is based on the Linux kernel, **DAQ can only run on Linux distributions**.
 
 DAQ is developed and tested on [Debian GNU/linux 9.4 (Stretch)](https://wiki.debian.org/DebianStretch) and can be used in virtual machines with an operating system installation of Debian Linux or derivative distributions such as Ubuntu linux. However, operation in virtual machines is known to have intermittent problems with configuration of network interfaces and is not recommended.
 
