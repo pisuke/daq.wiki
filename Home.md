@@ -1,6 +1,6 @@
 # Welcome to the DAQ documentation wiki!
 
-DAQ (Device Automated Qualification) is a framework based on the [Software Defined Networking (SDN)](https://en.wikipedia.org/wiki/Software-defined_networking) approach and it uses the [Faucet SDN controller](https://faucet.nz/) to automate network configuration and Internet of Things (IoT) device testing. 
+DAQ (Device Automated Qualification) is a framework based on the [Software Defined Networking (SDN)](https://en.wikipedia.org/wiki/Software-defined_networking) approach and it uses the [Faucet SDN controller](https://faucet.nz/) for multi table [OpenFlow](https://www.opennetworking.org/software-defined-standards/specifications/) switches to automate network configuration and Internet of Things (IoT) device testing. 
 
 At the basis of the DAQ framework there is the idea to apply security principles to IP-based devices installed in the built environment throughout their lifecycle: before, during, and after construction.
 
@@ -17,11 +17,16 @@ TODO
 
 To get started with DAQ and to do the tutorials you need to have a computer with at least 2GB or RAM and 10GB of free disk storage.
 
-DAQ has many dependencies, but it simplifies the installation to the end user by providing a script that automates the installation its software dependencies.
+DAQ has many software dependencies, but it simplifies the installation to the end user by providing scripts that automate the installation of its software dependencies for basic and development mode operation.
 
-The most important dependencies are the [Faucet SDN controller](https://faucet.nz/) and [Open vSwitch](https://www.openvswitch.org/). 
-Because Open vSwitch is based on the Linux kernel, DAQ only runs on Linux distributions.
+The most important dependencies are the [Faucet SDN controller](https://faucet.nz/), [Mininet](http://mininet.org/) and [Open vSwitch](https://www.openvswitch.org/). 
+Because Open vSwitch is based on the Linux kernel, DAQ can only run on Linux distributions.
 
+DAQ is developed and tested on [Debian GNU/linux 9.4 (Stretch)](https://wiki.debian.org/DebianStretch) and can be used in virtual machines with an operating system installation of Debian Linux or derivative distributions such as Ubuntu linux. However, operation in virtual machines is known to have intermittent problems with configuration of network interfaces and is not recommended.
+
+DAQ can be setup to use virtual ethernet interfaces for initial system testing and for learning purposes. 
+For testing hardware devices, one or more ethernet ports/interfaces will be needed. These can be [USB ethernet adapters](https://www.google.co.uk/search?rlz=1C5CHFA_enGB765GB765&biw=1379&bih=798&tbm=shop&ei=Bcf5W8-fM4yMgAbQy67gBQ&q=usb+wired+ethernet+adapter&oq=usb+wired+ethernet+adapter). 
+Hardware [OpenFlow compliant switches](https://docs.faucet.nz/en/latest/vendors/index.html) are also supported for enterprise grade installations in production environments.
 
 ### List of tutorials
 * [[Getting started]]
