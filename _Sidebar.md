@@ -1,6 +1,5 @@
-* [[Home]]<br />
-* [[Getting started]]<br />
-* [[MUD files and ACLs]]<br />
-* [[Device specifications and groups]]<br />
-* [[Frequently Asked Questions (FAQ)]]<br />
-* [[Resources]]<br />
+* [[Home]]
+* [[Getting started]]
+* [[MUD files and ACLs]]
+* [[Device specifications and groups]]
+* [[BACnet communication testing]]
