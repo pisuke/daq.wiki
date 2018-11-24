@@ -13,8 +13,11 @@ To do this, DAQ offers many functionalities:
 ## Tutorials
 TODO
 
-### Pre-requisites
-TODO
+### Pre-requisites and software dependencies
+
+To get started with DAQ and to do the tutorials you need to have a computer with at least 2GB or RAM and 10GB of free disk storage.
+
+DAQ has many dependencies that
 
 ### List of tutorials
 * [[Getting started]]
@@ -33,7 +36,21 @@ TODO
 * [Firebase dashboard installation instructions](https://github.com/faucetsdn/daq/blob/master/docs/firebase.md)
 * [Network topologies](https://github.com/faucetsdn/daq/blob/master/docs/topologies.md)
 * [Test lab setup](https://github.com/faucetsdn/daq/blob/master/docs/test_lab.md)
+* [MUD files ACL generator](https://github.com/faucetsdn/daq/blob/master/docs/mudacl.md)
+* [Device configuration](https://github.com/faucetsdn/daq/blob/master/docs/device_specs.md)
+* [Schema validator setup](https://github.com/faucetsdn/daq/blob/master/docs/validator.md)
+
+### Usage examples
+
+* [DAQ run log](https://github.com/faucetsdn/daq/blob/master/docs/run_log.md)
+* [Packet capture of DAQ startup sequence](https://github.com/faucetsdn/daq/blob/master/docs/startup_pcap.md)
+
+### Testing
+
+* [Testing BACnet](https://github.com/faucetsdn/daq/blob/master/docs/testing_bacnet.md)
+* [Adding a runtime test](https://github.com/faucetsdn/daq/blob/master/docs/add_test.md)
 
 ## Further readings
 
+* [DAQ change log](https://github.com/faucetsdn/daq/blob/master/docs/changelog.md)
 * [Taming the IoT: Operationalized Testing to Secure Connected Devices](https://www.computer.org/csdl/mags/co/2018/06/mco2018060090-abs.html)
