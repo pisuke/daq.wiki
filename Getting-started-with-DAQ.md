@@ -218,6 +218,7 @@ enx000ec6c32a6f: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Replace the ```intf_names=faux``` line with intf_names=enx000ec6c32a6f in local/system.conf.
 This configuration file is well documented and you can also take this opportunity to modify the ```site_description```
 
+```
 # Base configuration file for DAQ.
 
 # Load defaults.
@@ -229,5 +230,6 @@ sec_port=4
 
 # CSV separated list of names to assign to external switch interfaces.
 intf_names=enx000ec6c32a6f
+```
 
 # Configuration with multiple virtual and physical ethernet interfaces
