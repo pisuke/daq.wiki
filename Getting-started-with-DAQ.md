@@ -183,4 +183,51 @@ After successfully exiting the test, DAQ will have created a report in the ```in
 
 # Configuration with single physical ethernet interface
 
-# Configuration with multiple physical ethernet interfaces
+The ```local/system.conf``` is the configuration file to use to set up the DAQ network topology and some of the run time configuration variables without having to put them in the command line.
+
+DAQ supports many topologies categories, as documented in the [reference page on Network Topologies](https://github.com/faucetsdn/daq/blob/master/docs/topologies.md): emulation, adapter, test lab, tiered and production.
+
+In the previous section, DAQ configured and executed the tests on an emulated network interface (named ```faux```), as indicated by this output line:
+
+```
+INFO:network:Attaching device interface faux on port 1.
+```
+
+we'll now proceed to configure DAQ to use a physical [USB ethernet network adapter](https://www.google.co.uk/search?rlz=1C5CHFA_enGB765GB765&biw=1379&bih=798&tbm=shop&ei=23n9W-0Hy9eABrmJvNgO&q=usb+ethernet+network+adapter&oq=usb+ethernet+network+adapter).
+
+Once the adapter is plugged into the USB port, it will add a network interface, that is possible to identify using the ```ifconfig``` command:
+
+```
+sudo ifconfig
+```
+
+See below an example of the output, showing the network interface has been registered as ```enx000ec6c32a6f```.
+
+```
+...
+enx000ec6c32a6f: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet6 fe80::20e:c6ff:fec3:2a6f  prefixlen 64  scopeid 0x20<link>
+        ether 00:0e:c6:c3:2a:6f  txqueuelen 1000  (Ethernet)
+        RX packets 1233820  bytes 83057697 (79.2 MiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 2698368  bytes 204281978 (194.8 MiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+...
+```
+
+Replace the ```intf_names=faux``` line with intf_names=enx000ec6c32a6f in local/system.conf.
+This configuration file is well documented and you can also take this opportunity to modify the ```site_description```
+
+# Base configuration file for DAQ.
+
+# Load defaults.
+source misc/system.conf
+
+# Upstream dataplane port from the external (secondary) switch.
+# Not strictly necessary, but included for illustrative purposes.
+sec_port=4
+
+# CSV separated list of names to assign to external switch interfaces.
+intf_names=enx000ec6c32a6f
+
+# Configuration with multiple virtual and physical ethernet interfaces
