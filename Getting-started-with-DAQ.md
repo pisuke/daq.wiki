@@ -263,5 +263,5 @@ Get at least another ethernet adapter and include it inside the ```local/system.
 source misc/system.conf
 
 # CSV separated list of names to assign to external switch interfaces.
-``**intf_names=enx000ec6c32a6f,enx9cebe840a74c**``
+`**intf_names=enx000ec6c32a6f,enx9cebe840a74c**`
 ```
