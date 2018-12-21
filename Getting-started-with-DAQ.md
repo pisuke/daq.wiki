@@ -241,12 +241,27 @@ This configuration file is well documented and you can also take this opportunit
 # Load defaults.
 source misc/system.conf
 
-# Upstream dataplane port from the external (secondary) switch.
-# Not strictly necessary, but included for illustrative purposes.
-sec_port=4
-
 # CSV separated list of names to assign to external switch interfaces.
-intf_names=enx000ec6c32a6f
+```**intf_names=enx000ec6c32a6f**```
+```
+
+Now connect a device to the USB ethernet adapter, and try executing again the "single shot" tests:
+
+```
+sudo cmd/run -s
 ```
 
 # Configuration with multiple virtual and physical ethernet interfaces
+
+The tests are designed to run in parallel on multiple devices. 
+Get at least another ethernet adapter and include it inside the ```local/system.conf``` file.
+
+```
+# Base configuration file for DAQ.
+
+# Load defaults.
+source misc/system.conf
+
+# CSV separated list of names to assign to external switch interfaces.
+```**intf_names=enx000ec6c32a6f,enx9cebe840a74c**```
+```
