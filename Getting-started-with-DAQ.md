@@ -235,15 +235,15 @@ enx000ec6c32a6f: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Replace the ```intf_names=faux``` line with intf_names=enx000ec6c32a6f in local/system.conf.
 This configuration file is well documented and you can also take this opportunity to modify the ```site_description```
 
-```
+<pre>
 # Base configuration file for DAQ.
 
 # Load defaults.
 source misc/system.conf
 
 # CSV separated list of names to assign to external switch interfaces.
-```**intf_names=enx000ec6c32a6f**```
-```
+<b>intf_names=enx000ec6c32a6f</b>
+</pre>
 
 Now connect a device to the USB ethernet adapter, and try executing again the "single shot" tests:
 
@@ -256,12 +256,12 @@ sudo cmd/run -s
 The tests are designed to run in parallel on multiple devices. 
 Get at least another ethernet adapter and include it inside the ```local/system.conf``` file.
 
-```
+<pre>
 # Base configuration file for DAQ.
 
 # Load defaults.
 source misc/system.conf
 
 # CSV separated list of names to assign to external switch interfaces.
-`**intf_names=enx000ec6c32a6f,enx9cebe840a74c**`
-```
+<b>intf_names=enx000ec6c32a6f,enx9cebe840a74c</b>
+</pre>
