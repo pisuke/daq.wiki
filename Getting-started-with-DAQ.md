@@ -1,7 +1,7 @@
 In this tutorial you will download and install DAQ.
 You will then run the first test with virtual ethernet ports and subsequently move to testing a single device and multiple devices in parallel.
 
-# Pre-requisites
+## Pre-requisites
 
 The pre-requisites for this tutorial are a Debian based Linux distribution ([Debian GNU/Linux 9.4 Stretch](https://wiki.debian.org/DebianStretch) is the recommended one) and the [git](https://git-scm.com/) tool.
 If you don't have it yet, open a terminal window and install it with the following command:
@@ -10,7 +10,7 @@ If you don't have it yet, open a terminal window and install it with the followi
 sudo apt install git
 ```
 
-# Installation
+## Installation
 
 The first step to install DAQ is to download its source code from the [DAQ github repository](https://github.com/faucetsdn/daq):
 
@@ -50,7 +50,7 @@ If you want to monitor the build progress, look inside the build folder. The bui
 tail -f build/docker_build.aardvark
 ```
 
-# First run
+## First run
 
 Once DAQ has been built, execute this command to run the DAQ tests for the first time.
 
@@ -210,7 +210,7 @@ a5fd5cc321d4 daq/faux        "bin/start_faux"             34 seconds ago  Up 32 
 
 After successfully exiting the test, DAQ will have created a report in the ```inst``` folder. In this case the report is named ```inst/report_9a02571e8f00_2018-11-24T22:32:58.txt```, showing the ethernet MAC address and report date in the name.
 
-# Configuration with single physical ethernet interface
+## Configuration with single physical ethernet interface
 
 The ```local/system.conf``` is the configuration file to use to set up the DAQ network topology and some of the run time configuration variables without having to put them in the command line.
 
@@ -266,7 +266,7 @@ Now connect a device to the USB ethernet adapter, and execute again the "single 
 sudo cmd/run -s
 ```
 
-# Configuration with multiple virtual and physical ethernet interfaces
+## Configuration with multiple virtual and physical ethernet interfaces
 
 The tests are designed to run in parallel on multiple devices. 
 Get at least another ethernet adapter, find its ID:
