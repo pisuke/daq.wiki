@@ -3,7 +3,8 @@ You will then run the first test with virtual ethernet ports and subsequently mo
 
 # Pre-requisites
 
-The pre-requisites for this tutorial are a Debian based Linux distribution ([Debian GNU/Linux 9.4 Stretch](https://wiki.debian.org/DebianStretch) is the recommended one) and the [git](https://git-scm.com/) tool, that on Debian can be installed with the following command.
+The pre-requisites for this tutorial are a Debian based Linux distribution ([Debian GNU/Linux 9.4 Stretch](https://wiki.debian.org/DebianStretch) is the recommended one) and the [git](https://git-scm.com/) tool.
+If you don't have it yet, open a terminal window and install it with the following command:
 
 ```
 sudo apt install git
@@ -17,7 +18,7 @@ The first step to install DAQ is to download its source code from the [DAQ githu
 git clone https://github.com/faucetsdn/daq.git
 ```
 
-Once the software is downloaded, the installation is executed with the following commands.
+Once the software is downloaded, run the installation with this command:
 
 ```
 sudo bin/setup_base
@@ -29,16 +30,23 @@ sudo bin/setup_dev
 ```
 The ```setup_dev``` command installs the development environment dependencies, including python3, various network tools, a Java development kit and specific versions of Mininet and Faucet. The setup of the development environment is required to work with ```mudacl```, the MUD ACL genenerator.
 
-Once the base and development software packages are installed, it is possible to build DAQ with the following command.
+Once the base and development software packages are installed, build DAQ with the following command:
 
 ```
 sudo cmd/build
 ```
+
 This program is likely to take a long time to execute, so go get yourself a cup of your favourite hot or cool beverage.
+
+If you want to monitor the build progress, look inside the build folder. The build command outputs several log files that you can show in the command line, for instance with the following command:
+
+```
+tail -f build/docker_build.aardvark
+```
 
 # First run
 
-For the first run, the command to execute is the following.
+Once DAQ has been built, execute this command to run the DAQ tests for the first time.
 
 ```
 sudo cmd/run -s
@@ -47,7 +55,7 @@ This command creates the ```local``` directory and copies the ```misc/system_bas
 
 It then activates Open vSwitch, configures Faucet with a single virtual ethernet port (```faux```) and executes the tests. The option ```-s``` stands for "single shot" and executes the tests only once.
 
-If all goes well, the console will show something similar (in this case we have installed daq in the ```/opt/daq``` directory.
+If all goes well, the console will show something similar to the log below. In this case we have installed DAQ in the ```/opt/daq``` directory.
 
 ```
 No local/system.conf found, copying defaults from misc/system_base.conf...
@@ -193,9 +201,12 @@ In the previous section, DAQ configured and executed the tests on an emulated ne
 INFO:network:Attaching device interface faux on port 1.
 ```
 
-we'll now proceed to configure DAQ to use a physical [USB ethernet network adapter](https://www.google.co.uk/search?rlz=1C5CHFA_enGB765GB765&biw=1379&bih=798&tbm=shop&ei=23n9W-0Hy9eABrmJvNgO&q=usb+ethernet+network+adapter&oq=usb+ethernet+network+adapter).
+We'll now proceed to configure DAQ to use a physical [USB ethernet network adapter](https://www.google.co.uk/search?rlz=1C5CHFA_enGB765GB765&biw=1379&bih=798&tbm=shop&ei=23n9W-0Hy9eABrmJvNgO&q=usb+ethernet+network+adapter&oq=usb+ethernet+network+adapter).
 
-Once the adapter is plugged into the USB port, it will add a network interface, that is possible to identify using the ```ifconfig``` command:
+[[https://vignette.wikia.nocookie.net/ipod/images/2/25/974945_BB_00_FB.EPS_1000.jpg/revision/latest?cb=20111129145829|alt=USB ethernet adapter]]
+
+Once the adapter is plugged into the USB port, it will add a network interface. 
+Identify it using the ```ifconfig``` command:
 
 ```
 sudo ifconfig
