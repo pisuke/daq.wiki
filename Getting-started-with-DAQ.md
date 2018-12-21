@@ -503,3 +503,5 @@ INFO:mininet:gw02
 INFO:mininet:*** Done
 INFO:runner:Done with runner.
 </pre>
+
+Go to the next tutorial > [[Set up the DAQ dashboard]]
