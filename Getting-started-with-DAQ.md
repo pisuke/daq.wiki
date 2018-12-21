@@ -199,7 +199,7 @@ While running the test, switch to a different console terminal window and check 
 sudo docker ps
 ```
 
-The output will be similar to the following, shoing
+The output will be similar to the following:
 
 <pre>
 CONTAINER ID IMAGE           COMMAND                      CREATED         STATUS        PORTS                  NAMES
@@ -304,3 +304,202 @@ Now execute again the "single shot" tests:
 sudo cmd/run -s
 ```
 
+Check which docker containers have been created by DAQ:
+
+```
+sudo docker ps
+```
+
+<pre>
+CONTAINER ID        IMAGE               COMMAND                       CREATED              STATUS              PORTS                    NAMES
+48ab066371e2        daq/networking      "env TERM=dumb PS1=\u007f…"   25 seconds ago       Up 23 seconds                                daq-gw01
+d198e6b78742        daq/networking      "env TERM=dumb PS1=\u007f…"   About a minute ago   Up About a minute                            daq-gw02
+3b60351f2e8d        daq/faucet          "/usr/local/bin/entr…"        About a minute ago   Up About a minute   0.0.0.0:6653->6653/tcp   daq-faucet
+</pre>
+
+The DAQ command line output will confirm that the two USB ethernet adapters have been connected.
+
+<pre>
+Loading config from local/system.conf
+Starting Fri 21 Dec 14:19:46 GMT 2018, run_mode is local
+Clearing previous reports...
+Running as root...
+Loading config from local/system.conf
+Release version 0.9.0
+cleanup='echo cleanup'
+intf_names=enx000ec6c32a6f,enx9cebe840a74c
+run_mode=local
+site_description='Two devices'
+skip_autostart=
+ovsdb-server is running with pid 528
+ovs-vswitchd is running with pid 20151
+Entering virtual python environment...
+Using python3 at /opt/daq/venv/bin/python3
+Executing: python3 -u daq/daq.py /opt/daq/local/system.conf -s
+processing arg: /opt/daq/local/system.conf
+Reading config from /opt/daq/local/system.conf
+Reading config from misc/system.conf
+processing arg: -s
+INFO:daq:configuration map: {'single_shot': True, 'site_description': 'Two devices', 'intf_names': 'enx000ec6c32a6f,enx9cebe840a74c', 'run_mode': 'local'}
+INFO:daq:pid is 20586
+INFO:gcp:No gcp_cred credential specified in config
+INFO:runner:Reading test definition file misc/host_tests.conf
+INFO:runner:Reading test definition file subset/pentests/pentests.conf
+INFO:runner:Configured with tests ['pass', 'fail', 'ping', 'bacnet', 'mudgee', 'nmap', 'brute']
+INFO:network:Activating faucet topology...
+INFO:topology:No device_specs file specified, skipping...
+INFO:topology:Writing network config to inst/faucet.yaml
+INFO:topology:Starting faucet...
+INFO:network:Creating ovs sec with dpid/port 2/7
+INFO:network:Added switch link pri-eth1 <-> sec-eth7
+<b>INFO:network:Attaching device interface enx000ec6c32a6f on port 1.
+INFO:network:Attaching device interface enx9cebe840a74c on port 2.</b>
+INFO:network:Attaching device interface sec-3 on port 3.
+INFO:network:Attaching device interface sec-4 on port 4.
+INFO:network:Attaching device interface sec-5 on port 5.
+INFO:network:Attaching device interface sec-6 on port 6.
+INFO:network:Starting mininet...
+INFO:mininet:*** Configuring hosts
+INFO:mininet:*** Starting controller
+INFO:mininet:controller
+INFO:mininet:*** Starting 2 switches
+INFO:mininet:pri
+INFO:mininet:sec
+INFO:mininet:...
+INFO:runner:Waiting for system to settle...
+INFO:runner:Entering main event loop.
+INFO:runner:If this blocks for too long, check inst/faucet.log for errors
+INFO:runner:Port 1 dpid 2 is now active True
+INFO:runner:Port 2 dpid 2 is now active True
+INFO:runner:System port 7 on dpid 2 is active True
+INFO:runner:Port 2 dpid 2 learned 38:d1:35:02:00:50
+INFO:runner:Gateway for device group 38d135020050 not found, initializing base 2...
+INFO:gateway:Initializing gateway 38d135020050 as gw02/20
+INFO:gateway:Adding networking host gw02 on port 20 at 10.0.0.1
+INFO:gateway:Added dummy target dummy02 on port 21 at 10.0.0.2
+INFO:dhcp:DHCP monitor gw02 waiting for replies...
+INFO:runner:Test ping gw02->dummy02
+INFO:runner:Test ping gw02->dummy02
+INFO:runner:Test ping gw02->dummy02
+INFO:runner:Test ping dummy02->gw02
+INFO:runner:Test ping dummy02->192.168.84.2
+INFO:runner:Test ping gw02->dummy02 from 192.168.84.2
+INFO:gateway:Attaching target 2 to gateway group 38d135020050
+INFO:host:Creating report as inst/report_38d135020050_2018-12-21T14:20:16.txt
+INFO:runner:Target port 2 registered 38:d1:35:02:00:50
+INFO:host:Target port 2 initializing...
+INFO:network:Creating mirror pair mirror-02 <-> mirror-02-ext at 1002
+INFO:host:Target port 2 startup pcap capture
+INFO:network:Directing traffic for 38:d1:35:02:00:50 on port 2: True
+INFO:host:Target port 2 waiting for dhcp as 38:d1:35:02:00:50
+INFO:gateway:Ready target 38:d1:35:02:00:50 from gateway group 38d135020050
+INFO:runner:DHCP activating target 38:d1:35:02:00:50
+INFO:host:Target port 2 triggered as 10.20.33.179
+INFO:runner:Test ping gw02->10.20.33.179
+INFO:runner:Test ping gw02->10.20.33.179
+INFO:runner:Test ping gw02->10.20.33.179 from 192.168.84.2
+INFO:host:Target port 2 monitor scan complete
+INFO:host:Target port 2 done with base.
+INFO:host:Target port 2 background scan for 30 seconds...
+INFO:runner:Port 1 dpid 2 learned 04:a3:16:ea:06:33
+INFO:runner:Gateway for device group 04a316ea0633 not found, initializing base 1...
+INFO:gateway:Initializing gateway 04a316ea0633 as gw01/10
+INFO:gateway:Adding networking host gw01 on port 10 at 10.0.0.3
+INFO:gateway:Added dummy target dummy01 on port 11 at 10.0.0.4
+INFO:dhcp:DHCP monitor gw01 waiting for replies...
+INFO:runner:Test ping gw01->dummy01
+INFO:runner:Test ping gw01->dummy01
+INFO:runner:Test ping gw01->dummy01
+INFO:runner:Test ping dummy01->gw01
+INFO:runner:Test ping dummy01->192.168.84.1
+INFO:runner:Test ping gw01->dummy01 from 192.168.84.1
+INFO:gateway:Attaching target 1 to gateway group 04a316ea0633
+INFO:host:Creating report as inst/report_04a316ea0633_2018-12-21T14:20:58.txt
+INFO:runner:Target port 1 registered 04:a3:16:ea:06:33
+INFO:host:Target port 1 initializing...
+INFO:network:Creating mirror pair mirror-01 <-> mirror-01-ext at 1001
+INFO:host:Target port 1 startup pcap capture
+INFO:network:Directing traffic for 04:a3:16:ea:06:33 on port 1: True
+INFO:host:Target port 1 waiting for dhcp as 04:a3:16:ea:06:33
+INFO:host:Target port 2 scan complete
+INFO:host:Target port 2 monitor scan complete
+INFO:docker:Target port 2 test pass running
+INFO:docker:Target port 2 test pass passed
+INFO:docker:Target port 2 test fail running
+INFO:docker:Target port 2 test fail failed: 1 None
+INFO:docker:Target port 2 test ping running
+INFO:docker:Target port 2 test ping passed
+INFO:docker:Target port 2 test bacnet running
+INFO:docker:Target port 2 test bacnet passed
+INFO:docker:Target port 2 test mudgee running
+INFO:docker:Target port 2 test mudgee passed
+INFO:docker:Target port 2 test nmap running
+INFO:gateway:Ready target 04:a3:16:ea:06:33 from gateway group 04a316ea0633
+INFO:runner:DHCP activating target 04:a3:16:ea:06:33
+INFO:host:Target port 1 triggered as 10.20.16.91
+INFO:runner:Test ping gw01->10.20.16.91
+INFO:runner:Test ping gw01->10.20.16.91
+INFO:runner:Test ping gw01->10.20.16.91 from 192.168.84.1
+INFO:host:Target port 1 monitor scan complete
+INFO:host:Target port 1 done with base.
+INFO:host:Target port 1 background scan for 30 seconds...
+INFO:runner:Port 1 dpid 2 learned 04:a3:16:ea:06:33
+INFO:host:Target port 1 scan complete
+INFO:host:Target port 1 monitor scan complete
+INFO:docker:Target port 1 test pass running
+INFO:docker:Target port 1 test pass passed
+INFO:docker:Target port 1 test fail running
+INFO:docker:Target port 1 test fail failed: 1 None
+INFO:docker:Target port 1 test ping running
+INFO:docker:Target port 1 test ping passed
+INFO:docker:Target port 1 test bacnet running
+INFO:docker:Target port 1 test bacnet passed
+INFO:docker:Target port 1 test mudgee running
+INFO:docker:Target port 1 test mudgee passed
+INFO:docker:Target port 1 test nmap running
+INFO:runner:Port 1 dpid 2 learned 04:a3:16:ea:06:33
+INFO:docker:Target port 2 test nmap failed: 1 None
+INFO:docker:Target port 2 test brute running
+INFO:docker:Target port 2 test brute passed
+INFO:host:Target port 2 no more tests remaining
+INFO:host:Finalizing report inst/report_38d135020050_2018-12-21T14:20:16.txt
+INFO:gcp:Ignoring report upload: not configured
+INFO:runner:Target port 2 finalize: ['02:nmap:1'] (target set not active)
+INFO:runner:Target port 2 cancel 38:d1:35:02:00:50 (#2/0).
+INFO:network:Directing traffic for 38:d1:35:02:00:50 on port 2: False
+INFO:host:Target port 2 terminate, trigger False
+INFO:network:Deleting mirror pair mirror-02 <-> mirror-02-ext
+INFO:gateway:Detach target 2 from gateway group 38d135020050
+INFO:runner:Retiring target gateway 2, 38:d1:35:02:00:50, 38d135020050, 2
+INFO:gateway:Terminating gateway 38d135020050
+WARNING:runner:Suppressing future tests because test done in single shot.
+INFO:runner:Remaining target sets: [1]
+INFO:runner:Port 1 dpid 2 learned 04:a3:16:ea:06:33
+INFO:docker:Target port 1 test nmap failed: 1 None
+INFO:docker:Target port 1 test brute running
+INFO:docker:Target port 1 test brute passed
+INFO:host:Target port 1 no more tests remaining
+INFO:host:Finalizing report inst/report_04a316ea0633_2018-12-21T14:20:58.txt
+INFO:gcp:Ignoring report upload: not configured
+INFO:runner:Target port 1 finalize: ['01:nmap:1'] (target set not active)
+INFO:runner:Target port 1 cancel 04:a3:16:ea:06:33 (#2/0).
+INFO:network:Directing traffic for 04:a3:16:ea:06:33 on port 1: False
+INFO:host:Target port 1 terminate, trigger False
+INFO:network:Deleting mirror pair mirror-01 <-> mirror-01-ext
+INFO:gateway:Detach target 1 from gateway group 04a316ea0633
+INFO:runner:Retiring target gateway 1, 04:a3:16:ea:06:33, 04a316ea0633, 1
+INFO:gateway:Terminating gateway 04a316ea0633
+INFO:runner:Remaining target sets: []
+WARNING:runner:No active ports remaining: ending test run.
+INFO:mininet:*** Stopping 1 controllers
+INFO:mininet:controller
+INFO:mininet:*** Stopping 1 links
+INFO:mininet:.
+INFO:mininet:*** Stopping 2 switches
+INFO:mininet:pri
+INFO:mininet:sec
+INFO:mininet:*** Stopping 1 hosts
+INFO:mininet:gw02
+INFO:mininet:*** Done
+INFO:runner:Done with runner.
+</pre>
