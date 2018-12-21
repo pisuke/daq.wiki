@@ -28,14 +28,14 @@ For testing hardware devices, one or more ethernet ports/interfaces will be need
 Hardware [OpenFlow compliant switches](https://docs.faucet.nz/en/latest/vendors/index.html) are also supported for enterprise grade installations in production environments.
 
 ### List of tutorials
-    * [[Device security qualification]]
-        * [[Getting started with DAQ]]
-        * [[Set up the DAQ dashboard]]
-        * [[Using DAQ with an OpenFlow switch]]
-    * [[MUD file specification and flow testing]]
-        * [[MUD files and ACLs]]
-        * [[Device specifications and groups]]
-        * [[BACnet communication testing]]
+* [[Device security qualification]]
+    * [[Getting started with DAQ]]
+    * [[Set up the DAQ dashboard]]
+    * [[Using DAQ with an OpenFlow switch]]
+* [[MUD file specification and flow testing]]
+    * [[MUD files and ACLs]]
+    * [[Device specifications and groups]]
+    * [[BACnet communication testing]]
 
 ## Reference documentation
 
