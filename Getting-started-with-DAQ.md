@@ -18,7 +18,13 @@ The first step to install DAQ is to download its source code from the [DAQ githu
 git clone https://github.com/faucetsdn/daq.git
 ```
 
-Once the software is downloaded, run the installation with this command:
+Once the software is downloaded, go to the DAQ folder
+
+```
+cd daq
+```
+
+and run the installation with this command:
 
 ```
 sudo bin/setup_base
@@ -203,7 +209,7 @@ INFO:network:Attaching device interface faux on port 1.
 
 We'll now proceed to configure DAQ to use a physical [USB ethernet network adapter](https://www.google.co.uk/search?rlz=1C5CHFA_enGB765GB765&biw=1379&bih=798&tbm=shop&ei=23n9W-0Hy9eABrmJvNgO&q=usb+ethernet+network+adapter&oq=usb+ethernet+network+adapter).
 
-[[http://vignette.wikia.nocookie.net/ipod/images/2/25/974945_BB_00_FB.EPS_1000.jpg|alt=USB ethernet adapter]]
+[[http://vignette.wikia.nocookie.net/ipod/images/2/25/974945_BB_00_FB.EPS_1000.jpg = 250x|alt=USB ethernet adapter]]
 
 Once the adapter is plugged into the USB port, it will add a network interface. 
 Identify it using the ```ifconfig``` command:
