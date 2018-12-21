@@ -1,5 +1,3 @@
-# Device security qualification
-
 The tutorials in this section will help you getting started with DAQ to run the device security qualification tests.
 
 * [[Getting started with DAQ]]
