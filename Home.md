@@ -1,6 +1,6 @@
 # Welcome to the DAQ documentation wiki!
 
-DAQ (Device Automated Qualification) is a framework based on the [Software Defined Networking (SDN)](https://en.wikipedia.org/wiki/Software-defined_networking) approach and it uses the [Faucet SDN controller](https://faucet.nz/) for multi table [OpenFlow](https://www.opennetworking.org/software-defined-standards/specifications/) switches to automate network configuration and Internet of Things (IoT) device testing. 
+[DAQ (Device Automated Qualification)](https://github.com/faucetsdn/daq) is a framework based on the [Software Defined Networking (SDN)](https://en.wikipedia.org/wiki/Software-defined_networking) approach and it uses the [Faucet SDN controller](https://faucet.nz/) for multi table [OpenFlow](https://www.opennetworking.org/software-defined-standards/specifications/) switches to automate network configuration and Internet of Things (IoT) device testing. 
 
 At the basis of the DAQ framework there is the idea to apply security principles to IP-based devices installed in the built environment throughout their lifecycle: before, during, and after construction.
 
