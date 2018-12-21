@@ -220,9 +220,9 @@ sudo ifconfig
 
 See below an example of the output, showing the network interface has been registered as ```enx000ec6c32a6f```.
 
-```
+<pre>
 ...
-enx000ec6c32a6f: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+<b>enx000ec6c32a6f</b>: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet6 fe80::20e:c6ff:fec3:2a6f  prefixlen 64  scopeid 0x20<link>
         ether 00:0e:c6:c3:2a:6f  txqueuelen 1000  (Ethernet)
         RX packets 1233820  bytes 83057697 (79.2 MiB)
@@ -230,7 +230,7 @@ enx000ec6c32a6f: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX packets 2698368  bytes 204281978 (194.8 MiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ...
-```
+</pre>
 
 Replace the ```intf_names=faux``` line with intf_names=enx000ec6c32a6f in local/system.conf.
 This configuration file is well documented and you can also take this opportunity to modify the ```site_description```
@@ -245,7 +245,7 @@ source misc/system.conf
 <b>intf_names=enx000ec6c32a6f</b>
 </pre>
 
-Now connect a device to the USB ethernet adapter, and try executing again the "single shot" tests:
+Now connect a device to the USB ethernet adapter, and execute again the "single shot" tests:
 
 ```
 sudo cmd/run -s
@@ -254,7 +254,24 @@ sudo cmd/run -s
 # Configuration with multiple virtual and physical ethernet interfaces
 
 The tests are designed to run in parallel on multiple devices. 
-Get at least another ethernet adapter and include it inside the ```local/system.conf``` file.
+Get at least another ethernet adapter, find its ID:
+
+```
+sudo ifconfig
+```
+
+<pre>
+...
+<b>enx9cebe840a74c</b>: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        ether 9c:eb:e8:40:a7:4c  txqueuelen 1000  (Ethernet)
+        RX packets 62563  bytes 20983980 (20.0 MiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 29  bytes 5141 (5.0 KiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+...
+</pre>
+
+ and include it inside the ```local/system.conf``` file.
 
 <pre>
 # Base configuration file for DAQ.
@@ -265,3 +282,10 @@ source misc/system.conf
 # CSV separated list of names to assign to external switch interfaces.
 <b>intf_names=enx000ec6c32a6f,enx9cebe840a74c</b>
 </pre>
+
+Now execute again the "single shot" tests:
+
+```
+sudo cmd/run -s
+```
+
