@@ -193,6 +193,21 @@ daq-faux
 Done with run, exit 0
 ```
 
+While running the test, switch to a different console terminal window and check which docker containers are running:
+
+```
+sudo docker ps
+```
+
+The output will be similar to the following, shoing
+
+<pre>
+CONTAINER ID IMAGE           COMMAND                      CREATED         STATUS        PORTS                  NAMES
+40125f7e070b daq/networking  "env TERM=dumb PS1=\u007f…"  23 seconds ago  Up 21 seconds                        daq-gw01
+bd1114d18b2c daq/faucet      "/usr/local/bin/entr…"       32 seconds ago  Up 29 seconds 0.0.0.0:6653->6653/tcp daq-faucet
+a5fd5cc321d4 daq/faux        "bin/start_faux"             34 seconds ago  Up 32 seconds                        daq-faux
+</pre>
+
 After successfully exiting the test, DAQ will have created a report in the ```inst``` folder. In this case the report is named ```inst/report_9a02571e8f00_2018-11-24T22:32:58.txt```, showing the ethernet MAC address and report date in the name.
 
 # Configuration with single physical ethernet interface
