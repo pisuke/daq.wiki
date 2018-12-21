@@ -28,6 +28,10 @@ For testing hardware devices, one or more ethernet ports/interfaces will be need
 Hardware [OpenFlow compliant switches](https://docs.faucet.nz/en/latest/vendors/index.html) are also supported for enterprise grade installations in production environments.
 
 ### List of tutorials
+The following list of tutorials will take you through a series of steps to configure and run DAQ.
+
+The tutorials are divided in two sections (qualification and flow testing) and should be done sequentially.
+
 * [[Device security qualification]]
     * [[Getting started with DAQ]]
     * [[Set up the DAQ dashboard]]
@@ -38,6 +42,7 @@ Hardware [OpenFlow compliant switches](https://docs.faucet.nz/en/latest/vendors/
     * [[BACnet communication testing]]
 
 ## Reference documentation
+For further information, check the reference documentation that is provided in the DAQ [docs folder](https://github.com/faucetsdn/daq/blob/master/docs).
 
 ### Introduction
 * [DAQ Readme](https://github.com/faucetsdn/daq)
