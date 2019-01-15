@@ -110,7 +110,17 @@ set of-controller 192.168.100.8
 set of-port 6653
 ```
 
-After executing these commands, the `show config` command will show the following:
+Now save and restart the device with the following commands:
+
+```
+save
+```
+
+```
+restart
+```
+
+The Zodiac FX will restart. After restarting the `show config` command will show the following:
 
 ```
 -------------------------------------------------------------------------
@@ -130,15 +140,7 @@ Configuration
 -------------------------------------------------------------------------
 ```
 
-Now save and restart the device with the following commands:
-
-```
-save
-```
-
-```
-restart
-```
+After this, you can kill the screen terminal by issuing a `Ctrl+A` followed by typing the letter `k` and then the letter `y`.
 
 ## Configuration of DAQ to enable the physical switch
 
