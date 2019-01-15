@@ -40,7 +40,97 @@ First, let's find the name of the Zodiac FX USB interface:
 ls /dev/tty*
 ```
 
-This will show all of the USB serial connections, including the Zodiac FX one, that is likely to be similar tp `/dev/ttyACM0`.
+This will show all of the USB serial connections, including the Zodiac FX one, that is likely to be similar to `/dev/ttyACM0`.
+
+Now connect to this serial terminal.
+
+```
+screen /dev/ttyACM0
+```
+
+This command will open a console terminal. Hit the Enter key a couple of times and you'll see the Zodiac FX prompt:
+
+```
+Zodiac_FX#
+```
+
+The `help` command will give you a list of commands you can use to configure the device. Type the `config` command;
+
+```
+config
+```
+
+This will put the device in configuration mode, as shown by the prompt:
+
+```
+Zodiac_FX(config)#
+```
+
+Now show the configuration with the following command:
+
+```
+show config
+```
+
+Something similar to this will be output
+
+```
+-------------------------------------------------------------------------
+Configuration
+ Name: Zodiac_FX
+ MAC Address: 70:B3:D5:6C:DF:A2
+ IP Address: 10.0.1.99
+ Netmask: 255.255.255.0
+ Gateway: 10.0.1.1
+ OpenFlow Controller: 10.0.1.8
+ OpenFlow Port: 6633
+ Openflow Status: Enabled
+ Failstate: Secure
+ Force OpenFlow version: Disabled
+ EtherType Filtering: Disabled
+
+-------------------------------------------------------------------------
+```
+
+Let's familiarise with the configuration commands by issuing following commands:
+
+```
+set ip-address 192.168.100.99
+set netmask 255.255.0.0
+set gateway 192.168.100.1
+set of-controller 192.168.100.8
+set of-port 6653
+```
+
+After executing these commands, the `show config` command will show the following:
+
+```
+-------------------------------------------------------------------------
+Configuration
+ Name: Zodiac_FX
+ MAC Address: 70:B3:D5:6C:DF:A2
+ IP Address: 192.168.100.99
+ Netmask: 255.255.0.0
+ Gateway: 192.168.100.1
+ OpenFlow Controller: 192.168.100.8
+ OpenFlow Port: 6653
+ Openflow Status: Enabled
+ Failstate: Secure
+ Force OpenFlow version: Disabled
+ EtherType Filtering: Disabled
+
+-------------------------------------------------------------------------
+```
+
+Now save and restart the device with the following commands:
+
+```
+save
+```
+
+```
+restart
+```
 
 ## Configuration of DAQ to enable the physical switch
 
