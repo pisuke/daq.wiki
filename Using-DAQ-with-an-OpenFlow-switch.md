@@ -5,7 +5,14 @@ You will also put DAQ in "no_test" or "network" mode so that the devices can be 
 
 ## Physical network switch
 
-[Zodiac FX](https://northboundnetworks.com/products/zodiac-fx)
+This tutorial can be done with any physical network switch that supports OpenFlow.
+The Faucet SDN projects has an up-to-date [list of tested physical switches](https://github.com/LUSHDigital/LushRooms/blob/master/images/lrpi_01.jpg) that can be useful to select a suitable switch.
+
+However, in this tutorial we will be using the [Zodiac FX](https://northboundnetworks.com/products/zodiac-fx).
+
+<img alt="Zodiac FX" src="https://cdn.shopify.com/s/files/1/0830/4323/products/Zodiac_Black_small_e3e2e7bc-9303-4546-9574-20ad57b4bdc4_1200x.jpg?v=1462256781">
+
+This is an inexpensive compact network switch that supports OpenFlow and that is designed for desk based operation and for learning.
 
 `misc/system_phy.conf`
 
