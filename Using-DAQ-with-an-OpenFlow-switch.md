@@ -14,9 +14,16 @@ However, in this tutorial we will be using the [Zodiac FX](https://northboundnet
 
 This is an inexpensive compact network switch that supports OpenFlow and that is designed for desk based operation and for learning.
 
-### Port layout
+### Port layout and physical network connection
 
-TODO
+The zodiac FX network switch has only 4 ports.
+In the default configuration, the first 3 ports are connected to the data plane and the 4th one is connected to the control plane.
+
+To use DAQ with the Zodiac FX or any other OpenFlow physical network switch, you need to connect the computer running DAQ to the control plane port and to one of the data plane ports.
+
+For this tutorial, use one ethernet port on the DAQ computer to connect to port 4 (control plane) and one to port 3 (data plane). Take note of which ethernet adapter names are used, as these will need to be inputted into the dAQ configuration file.
+
+For further information, refer to the [test lab](https://github.com/faucetsdn/daq/blob/master/docs/test_lab.md) documentation page.
 
 ## Configuration of the Zodiac FX
 
