@@ -140,11 +140,15 @@ Configuration
 -------------------------------------------------------------------------
 ```
 
+Note the MAC address of the Zodiac FX, as this will be needed in the next steps.
+
 After this, you can kill the screen terminal by issuing a `Ctrl+A` followed by typing the letter `k` and then the letter `y`.
 
 ## Configuration of DAQ to enable the physical switch
 
-`misc/system_phy.conf`
+The `misc/system_phy.conf` file contains a template to help configuring DAQ to work with a physical switch.
+
+The following configuration variables are provided by DAQ.
 
 * `ext_dpid`: Data plane ID for the connected physical switch.
 * `ext_ctrl`: Interface name of the control-plane network.
@@ -154,7 +158,37 @@ After this, you can kill the screen terminal by issuing a `Ctrl+A` followed by t
 * `ext_addr`: External switch IP address (used to verify the connection).
 * `sec_port`: Port of secondary (external) switch for the data-plane uplink (defaults to 7, but needs to be 3 for Zodiac FX).
 
-TODO
+Edit the file so that it looks like this:
+
+```
+# Load defaults.
+source misc/system.conf
+
+# Description description for dashboard.
+site_description="Zodiac FX"
+
+# Data plane ID for the connected physical switch.
+ext_dpid=0x70b3d56cdfa2
+
+# Interface name of the control-plane network.
+ext_ctrl=enxb49cdff33826
+
+# Interface name of the data-plane network.
+ext_intf=enxb49cdff337cf
+
+# Controller OpenFlow port (defaults to 6653).
+ext_ofpt=6653
+
+# Controller control plane IP address (and subnet).
+ext_ofip=192.168.100.8
+
+# External switch IP address (used to verify the connection).
+ext_addr=192.168.100.99
+
+# Port of secondary (external) switch for the data-plane uplink (defaults to 7).
+sec_port=3
+
+```
 
 ## No test mode
 
