@@ -96,9 +96,17 @@ Let's familiarise with the configuration commands by issuing following commands:
 
 ```
 set ip-address 192.168.100.99
+```
+```
 set netmask 255.255.0.0
+```
+```
 set gateway 192.168.100.1
+```
+```
 set of-controller 192.168.100.8
+```
+```
 set of-port 6653
 ```
 
