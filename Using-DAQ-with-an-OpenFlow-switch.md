@@ -180,7 +180,7 @@ ext_intf=enxb49cdff337cf
 ext_ofpt=6653
 
 # Controller control plane IP address (and subnet).
-ext_ofip=192.168.100.8
+ext_ofip=192.168.100.8/24
 
 # External switch IP address (used to verify the connection).
 ext_addr=192.168.100.99
